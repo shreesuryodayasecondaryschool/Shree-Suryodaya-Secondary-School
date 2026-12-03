@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="google-site-verification" content="278fpIeJoYAm0ANpe_ClqUCjlh3Tb1FMLwXyCT143YE">
-  <title>Shree Suryodaya Secondary School | Masina, Rolpa</title>
-  <meta name="description" content="Official website of Shree Suryodaya Secondary School, Masina, Rolpa, Nepal. Explore academics, notices, events, gallery and our school community.">
-  <meta name="keywords" content="Shree Suryodaya Secondary School, School in Rolpa, Masina School, Nepal Education">
+  <title>Shree Suryodaya Secondary School | Masina, Rolpa, Nepal</title>
+  <meta name="description" content="Welcome to Shree Suryodaya Secondary School, Masina, Rolpa, Nepal. Discover our academics, school activities, announcements, events and learning community.">
+  <meta name="keywords" content="Shree Suryodaya Secondary School, Suryodaya School, School in Rolpa, School in Masina, Education Nepal">
   <meta name="author" content="Shree Suryodaya Secondary School">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#071a35">
@@ -20,10 +19,13 @@
   <meta property="og:url" content="https://shreesuryodayasecondaryschool.pages.dev/">
   <meta property="og:site_name" content="Shree Suryodaya Secondary School">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shree Suryodaya Secondary School">
+  <meta name="twitter:description" content="Quality education for a brighter future.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -41,190 +43,326 @@
     }
   }
   </script>
+
+  <style>
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(3, 13, 30, .78);
+      backdrop-filter: blur(7px);
+    }
+
+    .auth-modal.active {
+      display: flex;
+    }
+
+    .auth-modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 25px;
+      border-radius: 17px;
+      background: #fff;
+      color: #14213d;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      position: relative;
+    }
+
+    .auth-modal-card h2 {
+      color: #071a35;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 25px;
+      margin-bottom: 6px;
+    }
+
+    .auth-modal-card p {
+      color: #718096;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .auth-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 35px;
+      height: 35px;
+      border: 0;
+      border-radius: 50%;
+      background: #edf2f8;
+      color: #071a35;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .auth-form input {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 13px;
+      border: 1px solid #dce4ef;
+      border-radius: 9px;
+      font: inherit;
+      outline: none;
+    }
+
+    .auth-form input:focus {
+      border-color: #1761c5;
+      box-shadow: 0 0 0 3px rgba(23,97,197,.1);
+    }
+
+    .auth-submit {
+      min-height: 45px;
+      border: 0;
+      border-radius: 25px;
+      background: #071a35;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-submit:hover {
+      background: #164c9b;
+    }
+
+    .auth-message {
+      min-height: 20px;
+      color: #164c9b;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-message.error {
+      color: #c62828;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- TOP CONTACT BAR -->
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-contact">
-        <span>📍 Masina, Rural Municipality-4, Rolpa, Nepal</span>
+        <span>📍 Masina, Rolpa, Nepal</span>
         <span class="top-divider">|</span>
-        <a href="mailto:shreesuryodayasecondaryschoolx@gmail.com">✉ shreesuryodayasecondaryschoolx@gmail.com</a>
+        <a href="#contact">Contact School</a>
       </div>
       <div class="topbar-right">
-        <a href="#social">Social Media</a>
+        <a href="#community">School Community</a>
         <span class="top-divider">|</span>
-        <a href="login.html">Login</a>
+        <a href="#notices">Announcements</a>
         <span class="top-divider">|</span>
-        <span>Nepali | English</span>
+        <span>Learn • Grow • Excel</span>
       </div>
     </div>
   </div>
 
-  <!-- MAIN HEADER -->
   <header class="site-header">
     <div class="container header-inner">
 
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="School Home">
         <div class="school-logo">
           <span class="logo-sun">☀</span>
-          <span class="logo-book">▱</span>
+          <span class="logo-book">⌂</span>
           <small>SSSS</small>
         </div>
         <div class="brand-copy">
-          <strong data-school-name>Shree Suryodaya</strong>
+          <strong>Shree Suryodaya</strong>
           <span>Secondary School</span>
-          <small>Learn • Grow • Excel</small>
+          <small>MASINA, ROLPA, NEPAL</small>
         </div>
       </a>
 
-      <button class="menu-toggle" id="menu-toggle" type="button"
-        aria-label="Open navigation" aria-expanded="false">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
       <nav class="nav-links" id="main-nav" aria-label="Main navigation">
-        <a class="active" href="#home">⌂ Home</a>
-        <a href="#about">About⌄</a>
-        <a href="#academics">Academics⌄</a>
-        <a href="#gallery">Gallery⌄</a>
-        <a href="#notices">Notices⌄</a>
-        <a href="#events">Events⌄</a>
-        <a href="#community">Community⌄</a>
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#academics">Academics</a>
+        <a href="#notices">Notices</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#community">Community</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <a href="login.html" class="apply-button">🎓 Apply Online <span>→</span></a>
+      <button class="apply-button" type="button" data-auth-method="signup">
+        Apply Online <span>↗</span>
+      </button>
+
     </div>
   </header>
 
   <main>
 
-    <!-- HERO + PORTAL LOGIN -->
     <section class="hero" id="home">
       <div class="hero-image"></div>
       <div class="hero-shade"></div>
 
       <div class="container hero-layout">
+
         <div class="hero-copy">
           <div class="welcome-script">Welcome to</div>
+
           <h1>Shree Suryodaya<br>Secondary School</h1>
-          <p>Building a brighter future through quality education.</p>
+
+          <p>
+            A place to learn with purpose, grow with confidence
+            and prepare for a brighter tomorrow.
+          </p>
 
           <div class="hero-actions">
-            <a href="#about" class="btn btn-gold">▣ Explore Our School <span>→</span></a>
-            <a href="#gallery" class="btn btn-outline">▶ Watch Video</a>
+            <a href="#about" class="btn btn-gold">Discover Our School →</a>
+            <a href="#academics" class="btn btn-outline">Explore Academics ↗</a>
           </div>
 
-          <div class="hero-location">📍 Masina, Rolpa, Nepal</div>
+          <div class="hero-location">
+            📍 Masina, Rural Municipality-4, Rolpa, Nepal
+          </div>
         </div>
 
-        <aside class="portal-card">
+        <aside class="portal-card" id="school-portal">
+
           <div class="portal-heading">
-            <span class="portal-lock">♙</span>
+            <div class="portal-lock">🔐</div>
             <div>
               <h2>School Portal Login</h2>
-              <p>Access your school account</p>
+              <p>Choose how you want to continue</p>
             </div>
           </div>
 
           <div class="portal-body">
-            <a href="login.html" class="login-option">
+
+            <button type="button" class="login-option" data-auth-method="google">
               <span class="provider google">G</span>
               <strong>Continue with Google</strong>
               <span class="login-arrow">›</span>
-            </a>
+            </button>
 
-            <a href="login.html" class="login-option">
+            <button type="button" class="login-option" data-auth-method="facebook">
               <span class="provider facebook">f</span>
               <strong>Continue with Facebook</strong>
               <span class="login-arrow">›</span>
-            </a>
+            </button>
 
-            <a href="login.html" class="login-option">
+            <button type="button" class="login-option" data-auth-method="tiktok">
               <span class="provider tiktok">♪</span>
               <strong>Continue with TikTok</strong>
               <span class="login-arrow">›</span>
-            </a>
+            </button>
 
-            <div class="or-divider"><span>or</span></div>
-
-            <a href="login.html" class="login-option">
+            <button type="button" class="login-option" data-auth-method="mobile">
               <span class="provider mobile">☎</span>
-              <strong>Login with Mobile Number</strong>
+              <strong>Mobile Number OTP</strong>
               <span class="login-arrow">›</span>
-            </a>
+            </button>
 
-            <a href="login.html" class="guest-option">
-              <span>♙</span> Continue as Guest
-            </a>
+            <div class="or-divider">OR</div>
+
+            <button type="button" class="guest-option" data-auth-method="guest">
+              ♙ Continue as Guest
+            </button>
 
             <div class="signup-line">
-              Don't have an account? <a href="login.html">Sign Up</a>
+              New to our school portal?
+              <a href="#" data-auth-method="signup">Create Account</a>
             </div>
+
           </div>
         </aside>
+
       </div>
     </section>
 
-    <!-- QUICK ACCESS -->
     <section class="quick-access" id="academics">
       <div class="container">
+
         <div class="section-mini-heading">
-          <span></span><h2>Quick Access</h2><span></span>
+          <span></span>
+          <h2>Quick Access</h2>
+          <span></span>
         </div>
 
         <div class="quick-grid">
-          <a href="#about" class="quick-card">
-            <span class="quick-icon">⌂</span>
-            <strong>About</strong><small>Our School</small>
-          </a>
-          <a href="#academics" class="quick-card">
-            <span class="quick-icon">▤</span>
-            <strong>Academics</strong><small>& Courses</small>
-          </a>
-          <a href="#highlights" class="quick-card">
-            <span class="quick-icon">🏆</span>
-            <strong>Achievements</strong><small>& Awards</small>
-          </a>
-          <a href="#gallery" class="quick-card">
-            <span class="quick-icon">▧</span>
-            <strong>Gallery</strong><small>Photos & Videos</small>
-          </a>
+
           <a href="#notices" class="quick-card">
-            <span class="quick-icon">⚑</span>
-            <strong>Notices</strong><small>& Updates</small>
+            <span class="quick-icon">▤</span>
+            <strong>Notices</strong>
+            <small>Latest updates</small>
           </a>
+
           <a href="#events" class="quick-card">
             <span class="quick-icon">▦</span>
-            <strong>School Calendar</strong><small>& Events</small>
+            <strong>Events</strong>
+            <small>School calendar</small>
           </a>
+
+          <a href="#gallery" class="quick-card">
+            <span class="quick-icon">▧</span>
+            <strong>Gallery</strong>
+            <small>Photos & videos</small>
+          </a>
+
+          <button type="button" class="quick-card" data-auth-method="signup">
+            <span class="quick-icon">♙</span>
+            <strong>Admission</strong>
+            <small>Apply online</small>
+          </button>
+
+          <button type="button" class="quick-card" data-auth-method="google">
+            <span class="quick-icon">▣</span>
+            <strong>Student Portal</strong>
+            <small>Student access</small>
+          </button>
+
+          <button type="button" class="quick-card" data-auth-method="google">
+            <span class="quick-icon">▤</span>
+            <strong>Teacher Portal</strong>
+            <small>Teacher access</small>
+          </button>
+
           <a href="#community" class="quick-card">
-            <span class="quick-icon">♧</span>
-            <strong>Our Community</strong><small>Connect & Share</small>
+            <span class="quick-icon">◎</span>
+            <strong>Community</strong>
+            <small>Connect together</small>
           </a>
-          <a href="login.html" class="quick-card">
-            <span class="quick-icon">⇩</span>
-            <strong>Downloads</strong><small>Forms & Files</small>
+
+          <a href="#contact" class="quick-card">
+            <span class="quick-icon">⌖</span>
+            <strong>Contact</strong>
+            <small>Find our school</small>
           </a>
+
         </div>
       </div>
     </section>
 
-    <!-- NOTICES EVENTS AND GALLERY -->
     <section class="dashboard-section">
       <div class="container dashboard-grid">
 
         <article class="dashboard-card" id="notices">
           <div class="dashboard-heading">
-            <h2>📢 Latest Notices</h2>
-            <a href="login.html">View All →</a>
+            <h2>Latest Notices</h2>
+            <a href="#" data-auth-method="google">View All →</a>
           </div>
-          <div class="dashboard-content" id="notice-list">
-            <div class="empty-state">
-              <span>📄</span>
+          <div class="dashboard-content">
+            <div id="notice-list" class="empty-state">
+              <span>📢</span>
               <p>School announcements and important updates will appear here.</p>
             </div>
           </div>
@@ -232,120 +370,153 @@
 
         <article class="dashboard-card" id="events">
           <div class="dashboard-heading">
-            <h2>▦ Upcoming Events</h2>
-            <a href="login.html">View All →</a>
+            <h2>Upcoming Events</h2>
+            <a href="#" data-auth-method="google">View All →</a>
           </div>
-          <div class="dashboard-content event-list">
-            <div class="event-row">
-              <span class="event-date"><strong>10</strong><small>Dec</small></span>
-              <div><strong>School Activities</strong><small>School event announcements</small></div>
-            </div>
-            <div class="event-row">
-              <span class="event-date"><strong>15</strong><small>Dec</small></span>
-              <div><strong>Academic Activities</strong><small>Updates from the school</small></div>
-            </div>
-            <div class="event-row">
-              <span class="event-date"><strong>20</strong><small>Dec</small></span>
-              <div><strong>Community Programme</strong><small>School community activities</small></div>
+          <div class="dashboard-content">
+            <div class="empty-state">
+              <span>📅</span>
+              <p>Upcoming school events and activities will be announced here.</p>
             </div>
           </div>
         </article>
 
         <article class="dashboard-card media-card" id="gallery">
           <div class="dashboard-heading">
-            <h2>▧ Media Gallery</h2>
-            <a href="login.html">View All →</a>
+            <h2>Media Gallery</h2>
+            <a href="#" data-auth-method="google">Explore →</a>
           </div>
           <div class="media-grid">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500&q=80" alt="Students learning in classroom">
-            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=500&q=80" alt="Students together">
-            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=500&q=80" alt="Sports activities">
-            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=500&q=80" alt="School event">
-            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=500&q=80" alt="School building">
-            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=500&q=80" alt="Students in classroom">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500&q=80" alt="Students learning in a classroom">
+            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=500&q=80" alt="Students studying together">
+            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=500&q=80" alt="Students participating in school activities">
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- ABOUT AND HIGHLIGHTS -->
     <section class="about-section" id="about">
       <div class="container about-grid">
+
         <div class="about-copy">
           <div class="eyebrow">ABOUT OUR SCHOOL</div>
-          <h2>Growing together<br>through education.</h2>
+          <h2>Growing Together Through Education</h2>
           <p>
             Shree Suryodaya Secondary School serves its community
             in Masina, Rolpa, Nepal. We believe education helps
             learners develop knowledge, discipline, creativity
             and confidence for the future.
           </p>
-          <a href="login.html" class="text-link">Learn More →</a>
+          <a href="#contact" class="text-link">Learn More →</a>
         </div>
+
         <div class="about-photo">
           <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=85" alt="School building">
         </div>
-        <div class="highlights" id="highlights">
-          <div class="eyebrow">OUR HIGHLIGHTS</div>
+
+        <div class="highlights">
+          <div class="eyebrow">OUR COMMITMENT</div>
           <div class="stat-grid">
-            <div class="stat-card"><span>♧</span><strong>Our Students</strong><small>Learning together</small></div>
-            <div class="stat-card"><span>♙</span><strong>Our Teachers</strong><small>Guiding futures</small></div>
-            <div class="stat-card"><span>🏆</span><strong>Our Achievements</strong><small>Growing with pride</small></div>
+            <div class="stat-card">
+              <span>✦</span>
+              <strong>Quality</strong>
+              <small>Education</small>
+            </div>
+            <div class="stat-card">
+              <span>♙</span>
+              <strong>Dedicated</strong>
+              <small>Teachers</small>
+            </div>
+            <div class="stat-card">
+              <span>◎</span>
+              <strong>Bright</strong>
+              <small>Futures</small>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- COMMUNITY -->
     <section class="community-section" id="community">
       <div class="container community-inner">
         <div>
           <div class="eyebrow light-eyebrow">OUR DIGITAL CAMPUS</div>
-          <h2>Join Our School Community</h2>
-          <p>Be a part of our growing family and connect with our school.</p>
+          <h2>One School. One Community.</h2>
+          <p>Connect, share and celebrate together.</p>
         </div>
-        <a href="login.html" class="btn btn-gold">Get Started →</a>
+        <button type="button" class="btn btn-gold" data-auth-method="google">
+          Join Community →
+        </button>
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section class="contact-section" id="contact">
       <div class="container contact-inner">
         <div>
-          <div class="eyebrow">GET IN TOUCH</div>
-          <h2>Shree Suryodaya Secondary School</h2>
+          <h2>Find Us in Masina, Rolpa</h2>
+          <p>We welcome you to connect with Shree Suryodaya Secondary School.</p>
           <p>Masina, Rural Municipality-4, Rolpa, Nepal</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Masina+Rolpa+Nepal" target="_blank" rel="noopener">Find our location →</a>
         </div>
-        <a href="mailto:shreesuryodayasecondaryschoolx@gmail.com">✉ Contact School</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Masina+Rolpa+Nepal" target="_blank" rel="noopener noreferrer">
+          Find Our Location ↗
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer" id="social">
+  <footer class="site-footer">
     <div class="container footer-top">
       <div>
         <h2>Shree Suryodaya Secondary School</h2>
         <p>Learn • Grow • Excel</p>
       </div>
       <div class="footer-social">
-        <span>Follow Us:</span>
+        <span>Follow Us</span>
         <a href="#" aria-label="Facebook">f</a>
         <a href="#" aria-label="YouTube">▶</a>
-        <a href="#" aria-label="TikTok">♪</a>
-        <a href="#" aria-label="Instagram">◎</a>
       </div>
     </div>
+
     <div class="container footer-bottom">
-      <p>© <span id="year"></span> Shree Suryodaya Secondary School. All Rights Reserved. | Masina, Rolpa, Nepal</p>
-      <div><a href="#contact">Contact</a> | <a href="login.html">School Portal</a> | <a href="#home">Back to Top ↑</a></div>
+      <span>© <span id="year"></span> Shree Suryodaya Secondary School. All rights reserved.</span>
+      <span>Masina, Rolpa, Nepal</span>
     </div>
   </footer>
 
+  <div class="auth-modal" id="auth-modal" aria-hidden="true">
+    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button type="button" class="auth-close" id="auth-close" aria-label="Close">×</button>
+      <h2 id="auth-modal-title">School Portal</h2>
+      <p id="auth-modal-description">Continue to your school account.</p>
+
+      <form class="auth-form" id="mobile-form" hidden>
+        <input type="tel" id="auth-phone" placeholder="+97798XXXXXXXX" autocomplete="tel">
+        <button type="submit" class="auth-submit">Send OTP</button>
+      </form>
+
+      <form class="auth-form" id="otp-form" hidden>
+        <input type="tel" id="otp-phone" placeholder="Mobile number" autocomplete="tel">
+        <input type="text" id="auth-otp" placeholder="Enter verification code" inputmode="numeric" autocomplete="one-time-code">
+        <button type="submit" class="auth-submit">Verify OTP</button>
+      </form>
+
+      <form class="auth-form" id="signup-form" hidden>
+        <input type="text" id="signup-name" placeholder="Full name" autocomplete="name" required>
+        <input type="email" id="signup-email" placeholder="Email address" autocomplete="email" required>
+        <input type="password" id="signup-password" placeholder="Create password" autocomplete="new-password" minlength="6" required>
+        <button type="submit" class="auth-submit">Create Account</button>
+      </form>
+
+      <div class="auth-message" id="auth-message" role="status"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
 
   <script>
@@ -364,14 +535,62 @@
           link.addEventListener("click", function () {
             nav.classList.remove("nav-open");
             toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Open navigation");
           });
         });
       }
 
       const year = document.getElementById("year");
       if (year) year.textContent = new Date().getFullYear();
-    })();
-  </script>
 
-</body>
-</html>
+      const modal = document.getElementById("auth-modal");
+      const closeButton = document.getElementById("auth-close");
+      const title = document.getElementById("auth-modal-title");
+      const description = document.getElementById("auth-modal-description");
+      const message = document.getElementById("auth-message");
+
+      const mobileForm = document.getElementById("mobile-form");
+      const otpForm = document.getElementById("otp-form");
+      const signupForm = document.getElementById("signup-form");
+
+      function closeModal() {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+      }
+
+      function openModal(method) {
+        mobileForm.hidden = true;
+        otpForm.hidden = true;
+        signupForm.hidden = true;
+        message.textContent = "";
+        message.classList.remove("error");
+
+        if (method === "mobile") {
+          title.textContent = "Mobile Number Login";
+          description.textContent = "Enter your mobile number to receive a verification code.";
+          mobileForm.hidden = false;
+        } else if (method === "signup") {
+          title.textContent = "Create School Account";
+          description.textContent = "Register your account for the school portal.";
+          signupForm.hidden = false;
+        }
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      }
+
+      document.querySelectorAll("[data-auth-method]").forEach(function (button) {
+        button.addEventListener("click", async function (event) {
+          event.preventDefault();
+          const method = button.getAttribute("data-auth-method");
+
+          if (method === "guest") {
+            closeModal();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
+
+          if (method === "mobile" || method === "signup") {
+            openModa
