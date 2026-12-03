@@ -594,3 +594,119 @@
 
           if (method === "mobile" || method === "signup") {
             openModa
+l(method);
+            return;
+          }
+
+          if (method === "google") {
+            try {
+              message.textContent = "Connecting to Google...";
+              const result = await signInWithGoogle();
+              if (result?.error) throw result.error;
+            } catch (error) {
+              openModal("google");
+              title.textContent = "Google Sign In";
+              description.textContent = error.message || "Google sign-in failed. Please try again.";
+              message.textContent = error.message || "Google sign-in failed.";
+              message.classList.add("error");
+            }
+            return;
+          }
+
+          if (method === "facebook") {
+            try {
+              message.textContent = "Connecting to Facebook...";
+              await signInWithFacebook();
+            } catch (error) {
+              openModal("facebook");
+              title.textContent = "Facebook Sign In";
+              description.textContent = "Facebook login is not available yet.";
+              message.textContent = error.message || "Facebook sign-in failed.";
+              message.classList.add("error");
+            }
+            return;
+          }
+
+          if (method === "tiktok") {
+            openModal("tiktok");
+            title.textContent = "TikTok Login";
+            description.textContent = "TikTok login is not configured yet.";
+            message.textContent = "Please use Google or another available login method.";
+            return;
+          }
+        });
+      });
+
+      closeButton.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("active")) {
+          closeModal();
+        }
+      });
+
+      mobileForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const phone = document.getElementById("auth-phone").value.trim();
+
+        if (!phone) {
+          message.textContent = "Please enter your mobile number.";
+          message.classList.add("error");
+          return;
+        }
+
+        try {
+          await signInWithMobile(phone);
+          document.getElementById("otp-phone").value = phone;
+          mobileForm.hidden = true;
+          otpForm.hidden = false;
+          message.textContent = "OTP sent. Please check your phone.";
+          message.classList.remove("error");
+        } catch (error) {
+          message.textContent = error.message || "Unable to send OTP.";
+          message.classList.add("error");
+        }
+      });
+
+      otpForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const phone = document.getElementById("otp-phone").value.trim();
+        const token = document.getElementById("auth-otp").value.trim();
+
+        try {
+          await verifyMobileOTP(phone, token);
+          message.textContent = "Mobile number verified successfully.";
+          message.classList.remove("error");
+          closeModal();
+        } catch (error) {
+          message.textContent = error.message || "OTP verification failed.";
+          message.classList.add("error");
+        }
+      });
+
+      signupForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const fullName = document.getElementById("signup-name").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const password = document.getElementById("signup-password").value;
+
+        try {
+          await signUpWithEmail(email, password, fullName);
+          message.textContent = "Account created. Check your email for verification.";
+          message.classList.remove("error");
+          signupForm.reset();
+        } catch (error) {
+          message.textContent = error.message || "Account creation failed.";
+          message.classList.add("error");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
