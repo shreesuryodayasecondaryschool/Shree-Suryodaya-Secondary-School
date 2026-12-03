@@ -1,26 +1,98 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Automatically update copyright year
-  const currentYear = new Date().getFullYear();
+/* =====================================================
+   SHREE SURYODAYA SECONDARY SCHOOL
+   MAIN APPLICATION SCRIPT
+===================================================== */
 
-  document.querySelectorAll("#year, .current-year").forEach(element => {
-    element.textContent = currentYear;
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* -------------------------------
+     CURRENT YEAR
+  -------------------------------- */
+
+  const yearElements = document.querySelectorAll("#year");
+
+  yearElements.forEach((element) => {
+    element.textContent = new Date().getFullYear();
   });
 
-  // School name
-  if (typeof SCHOOL_NAME !== "undefined") {
-    document.querySelectorAll("[data-school-name]").forEach(element => {
-      element.textContent = SCHOOL_NAME;
+
+  /* -------------------------------
+     SCHOOL NAME
+  -------------------------------- */
+
+  const schoolNameElements = document.querySelectorAll("[data-school-name]");
+
+  schoolNameElements.forEach((element) => {
+    element.textContent = SCHOOL_NAME;
+  });
+
+
+  /* -------------------------------
+     SCHOOL ADDRESS
+  -------------------------------- */
+
+  const addressElements = document.querySelectorAll("[data-school-address]");
+
+  addressElements.forEach((element) => {
+    element.textContent = SCHOOL_ADDRESS;
+  });
+
+
+  /* -------------------------------
+     SMOOTH SCROLL
+  -------------------------------- */
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
     });
+
+  });
+
+
+  /* -------------------------------
+     BACK TO TOP
+  -------------------------------- */
+
+  const backToTop = document.querySelector("#backToTop");
+
+  if (backToTop) {
+
+    backToTop.addEventListener("click", () => {
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
+
   }
 
-  // Mobile navigation
-  const menu = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector(".nav-links");
 
-  if (menu && navigation) {
-    menu.addEventListener("click", () => {
-      navigation.classList.toggle("active");
-    });
-  }
+  /* -------------------------------
+     CURRENT YEAR CONSOLE
+  -------------------------------- */
+
+  console.log(
+    "Shree Suryodaya Secondary School — Application Loaded"
+  );
+
 });
