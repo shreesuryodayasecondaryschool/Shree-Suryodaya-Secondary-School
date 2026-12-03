@@ -2,390 +2,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#091d38">
-<title>Admin Dashboard | Shree Suryodaya Secondary School</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--navy:#102b50;--dark:#091d38;--blue:#1c5590;--gold:#e5b64c;--bg:#f3f6fb;--white:#fff;--text:#26364b;--muted:#718096;--border:#e6ebf2;--green:#15966b;--red:#d9534f}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-#loginScreen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#091d38,#1c5590)}
-.login-card{background:white;width:100%;max-width:420px;padding:32px;border-radius:18px;box-shadow:0 20px 60px #0003}
-.logo{width:55px;height:55px;background:var(--gold);color:var(--dark);display:grid;place-items:center;border-radius:14px;font-weight:900;font-size:22px;margin-bottom:20px}
-.login-card h1{font-size:22px;color:var(--navy);margin-bottom:7px}
-.login-card p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:22px}
-.field{margin-bottom:15px}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:white;outline:none;font-size:13px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
-.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--navy);color:white;font-size:12px;font-weight:700}
-.btn:hover{background:var(--blue)}
-.btn.gold{background:var(--gold);color:var(--dark)}
-.btn.light{background:#edf2f8;color:var(--navy)}
-.btn.full{width:100%}
-.message{font-size:12px;padding:12px;border-radius:8px;margin:12px 0;line-height:1.5;display:none}
-.message.error{display:block;background:#fff0ef;color:var(--red)}
-.message.success{display:block;background:#eaf7f1;color:var(--green)}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:var(--dark);color:white;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:10;transition:.25s}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px}
-.brand-logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:var(--dark);font-weight:900}
-.brand h2{font-size:13px;line-height:1.5}
-.brand small{display:block;color:#aabbd0;font-size:10px;font-weight:400}
-.nav-label{color:#8094ad;font-size:10px;font-weight:700;letter-spacing:1.4px;padding:15px 12px 7px}
-.nav-btn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#bdcadd;padding:12px;border-radius:9px;text-align:left;font-size:13px;margin:2px 0}
-.nav-btn:hover,.nav-btn.active{background:#1b3d64;color:white}
-.nav-btn.active{border-left:3px solid var(--gold)}
-.sidebar-footer{border-top:1px solid #29415e;margin-top:22px;padding:17px 10px;color:#aabbd0;font-size:11px;line-height:1.7}
-.main{margin-left:250px;width:calc(100% - 250px);min-width:0}
-.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
-.top-left{display:flex;align-items:center;gap:13px}
-.topbar h1{font-size:19px;color:var(--navy)}
-.topbar p{font-size:11px;color:var(--muted);margin-top:4px}
-.top-actions{display:flex;align-items:center;gap:12px}
-.status{padding:7px 11px;border-radius:20px;background:#eaf7f1;color:var(--green);font-size:11px;font-weight:700}
-.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e9eff8;color:var(--navy);font-weight:800}
-.menu-toggle{display:none;border:0;background:none;font-size:23px;color:var(--navy)}
-.content{padding:26px 28px 50px;max-width:1500px;margin:auto}
-.welcome{background:linear-gradient(110deg,#102b50,#1c5590);color:white;padding:25px 27px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
-.welcome h2{font-size:21px;margin-bottom:8px}
-.welcome p{font-size:12px;color:#d5e2f0}
-.welcome-mark{font-size:42px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 14px}
-.section-heading h2{font-size:16px;color:var(--navy)}
-.section-heading p{font-size:11px;color:var(--muted);margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stat-card{background:white;border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0}
-.stat-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#edf3fb;font-size:19px}
-.stat-card h3{font-size:27px;color:var(--navy);margin:15px 0 5px}
-.stat-card p{font-size:11px;color:var(--muted)}
-.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;min-width:0}
-.panel h3{font-size:14px;color:var(--navy);margin-bottom:7px}
-.panel-sub{font-size:11px;color:var(--muted);margin-bottom:15px}
-.page{display:none}
-.page.active{display:block}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.search{padding:10px 12px;border:1px solid var(--border);border-radius:8px;min-width:200px;outline:none;background:white;font-size:12px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{padding:13px 11px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}
-th{color:var(--muted);font-weight:700;background:#fafbfd}
-td{color:var(--text)}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.form-card{background:white;border:1px solid var(--border);padding:20px;border-radius:12px;margin-bottom:16px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.form-actions{display:flex;gap:9px;margin-top:15px}
-.module-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.module-card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px}
-.module-card span{font-size:25px}
-.module-card h3{font-size:13px;color:var(--navy);margin:12px 0 6px}
-.module-card p{font-size:11px;color:var(--muted);line-height:1.6}
-.mobile-overlay{display:none}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
-.sidebar{transform:translateX(-100%)}
-.sidebar.open{transform:translateX(0)}
-.main{margin-left:0;width:100%}
-.topbar{padding:0 14px;height:65px}
-.menu-toggle{display:block}
-.topbar h1{font-size:16px}
-.content{padding:17px 13px 35px}
-.welcome{padding:20px}
-.welcome h2{font-size:18px}
-.stats{gap:9px}
-.stat-card{padding:13px}
-.stat-card h3{font-size:23px}
-.module-cards,.form-grid{grid-template-columns:1fr}
-.status{display:none}
-.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0007;z-index:8}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a35">
+  <title>Admin Dashboard | Shree Suryodaya Secondary School</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f3f6fb;
+      color: #14233b;
+      font-family: Arial, sans-serif;
+    }
+
+    .admin-header {
+      background: #071a35;
+      color: white;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .admin-header h1 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .admin-header p {
+      margin: 5px 0 0;
+      color: #cbd7e8;
+      font-size: 13px;
+    }
+
+    .admin-container {
+      width: min(1100px, 92%);
+      margin: 35px auto;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      margin-bottom: 7px;
+      color: #071a35;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 5px 22px rgba(7,26,53,.06);
+      border: 1px solid #e5ebf4;
+    }
+
+    .stat-card p {
+      color: #64748b;
+      margin: 0 0 12px;
+    }
+
+    .stat-card strong {
+      font-size: 30px;
+      color: #164c9b;
+    }
+
+    .admin-panel {
+      background: white;
+      border: 1px solid #e5ebf4;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 25px;
+      box-shadow: 0 5px 22px rgba(7,26,53,.04);
+    }
+
+    .admin-panel h3 {
+      margin-top: 0;
+      color: #071a35;
+    }
+
+    .admin-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .admin-actions a {
+      display: block;
+      padding: 17px;
+      border-radius: 10px;
+      background: #edf4fc;
+      color: #123d75;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .admin-actions a:hover {
+      background: #dceafb;
+    }
+
+    .admin-button {
+      border: 0;
+      border-radius: 8px;
+      background: #e5b64c;
+      color: #071a35;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-message {
+      padding: 14px;
+      background: #edf4fc;
+      border-radius: 8px;
+      color: #123d75;
+      overflow-wrap: anywhere;
+    }
+
+    .error {
+      background: #fff0f0;
+      color: #a11b1b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+  </style>
 </head>
+
 <body>
 
-<section id="loginScreen">
- <div class="login-card">
-  <div class="logo">SS</div>
-  <h1>School Admin Login</h1>
-  <p>Shree Suryodaya Secondary School<br>Masina, Rolpa, Nepal</p>
-  <div id="loginMessage" class="message"></div>
-  <form id="loginForm">
-   <div class="field"><label>Email Address</label><input id="loginEmail" type="email" required autocomplete="username" placeholder="Admin email"></div>
-   <div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Password"></div>
-   <button class="btn full" id="loginButton" type="submit">Sign In to Dashboard</button>
-  </form>
- </div>
-</section>
+  <header class="admin-header">
+    <div>
+      <h1>SSSS Admin Dashboard</h1>
+      <p>Shree Suryodaya Secondary School</p>
+    </div>
+    <button class="admin-button" id="logoutBtn">Logout</button>
+  </header>
 
-<div id="app" class="hidden">
-<div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
-<div class="layout">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-logo">SS</div><div><h2>SHREE SURYODAYA</h2><small>SECONDARY SCHOOL · ADMIN</small></div></div>
- <div class="nav-label">MAIN MENU</div>
- <button class="nav-btn active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
- <button class="nav-btn" onclick="showPage('students',this)">🎓 Students</button>
- <button class="nav-btn" onclick="showPage('teachers',this)">👨‍🏫 Teachers</button>
- <button class="nav-btn" onclick="showPage('classes',this)">🏫 Classes</button>
- <div class="nav-label">MANAGEMENT</div>
- <button class="nav-btn" onclick="showPage('notices',this)">📢 Notices</button>
- <button class="nav-btn" onclick="showPage('attendance',this)">📋 Attendance</button>
- <button class="nav-btn" onclick="showPage('academics',this)">📚 Academics</button>
- <button class="nav-btn" onclick="showPage('settings',this)">⚙️ Settings</button>
- <div class="sidebar-footer"><strong>Shree Suryodaya Secondary School</strong><br>Masina, Rolpa, Nepal<br>School Management System</div>
-</aside>
+  <main class="admin-container">
 
-<main class="main">
-<header class="topbar">
- <div class="top-left"><button class="menu-toggle" onclick="toggleSidebar()">☰</button><div><h1 id="pageTitle">Dashboard</h1><p>School Management System</p></div></div>
- <div class="top-actions"><span class="status" id="connectionStatus">Connected</span><div class="avatar" id="adminAvatar">A</div><button class="btn light" onclick="logout()">Logout</button></div>
-</header>
-<div class="content">
+    <section class="welcome">
+      <h2>Welcome, Administrator</h2>
+      <p id="userInfo">Checking your account...</p>
+    </section>
 
-<section class="page active" id="dashboard">
- <div class="welcome"><div><h2>Welcome to Admin Dashboard</h2><p>Manage your school operations from one place.</p></div><div class="welcome-mark">🏫</div></div>
- <div class="section-heading"><div><h2>School Overview</h2><p>Live information from your database</p></div><button class="btn light" onclick="loadDashboard()">↻ Refresh</button></div>
- <div class="stats">
-  <div class="stat-card"><div class="stat-icon">🎓</div><h3 id="totalStudents">—</h3><p>Total Students</p></div>
-  <div class="stat-card"><div class="stat-icon">👨‍🏫</div><h3 id="totalTeachers">—</h3><p>Total Teachers</p></div>
-  <div class="stat-card"><div class="stat-icon">🏫</div><h3 id="totalClasses">—</h3><p>Total Classes</p></div>
-  <div class="stat-card"><div class="stat-icon">📢</div><h3 id="totalNotices">—</h3><p>Total Notices</p></div>
- </div>
- <div class="section-heading"><div><h2>Quick Actions</h2><p>Frequently used management tools</p></div></div>
- <div class="module-cards">
-  <div class="module-card"><span>🎓</span><h3>Students</h3><p>View registered student records.</p><button class="btn light" onclick="showPage('students')">Open Students</button></div>
-  <div class="module-card"><span>👨‍🏫</span><h3>Teachers</h3><p>View school teaching staff.</p><button class="btn light" onclick="showPage('teachers')">Open Teachers</button></div>
-  <div class="module-card"><span>📢</span><h3>Notices</h3><p>View published school notices.</p><button class="btn light" onclick="showPage('notices')">Open Notices</button></div>
- </div>
-</section>
+    <div id="message" class="status-message">
+      Checking login and permissions...
+    </div>
 
-<section class="page" id="students">
- <div class="section-heading"><div><h2>Student Management</h2><p>Registered student records</p></div><button class="btn light" onclick="loadStudents()">↻ Refresh</button></div>
- <div class="toolbar"><input class="search" id="studentSearch" placeholder="Search students..." oninput="filterTable('studentSearch','studentTable')"></div>
- <div class="panel table-wrap"><table id="studentTable"><thead><tr><th>Admission No.</th><th>Student Name</th><th>Class / Section</th><th>Phone</th><th>Email</th></tr></thead><tbody><tr><td colspan="5" class="empty">Loading...</td></tr></tbody></table></div>
-</section>
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Profiles</p>
+        <strong id="profileCount">—</strong>
+      </div>
 
-<section class="page" id="teachers">
- <div class="section-heading"><div><h2>Teacher Management</h2><p>Registered teaching staff</p></div><button class="btn light" onclick="loadTeachers()">↻ Refresh</button></div>
- <div class="toolbar"><input class="search" id="teacherSearch" placeholder="Search teachers..." oninput="filterTable('teacherSearch','teacherTable')"></div>
- <div class="panel table-wrap"><table id="teacherTable"><thead><tr><th>Employee No.</th><th>Name</th><th>Email</th><th>Phone</th><th>Qualification</th></tr></thead><tbody><tr><td colspan="5" class="empty">Loading...</td></tr></tbody></table></div>
-</section>
+      <div class="stat-card">
+        <p>Total Notices</p>
+        <strong id="noticeCount">—</strong>
+      </div>
 
-<section class="page" id="classes">
- <div class="section-heading"><div><h2>Classes</h2><p>Academic class records</p></div><button class="btn light" onclick="loadClasses()">↻ Refresh</button></div>
- <div class="panel table-wrap"><table id="classTable"><thead><tr><th>Class Name</th><th>Description</th></tr></thead><tbody><tr><td colspan="2" class="empty">Loading...</td></tr></tbody></table></div>
-</section>
+      <div class="stat-card">
+        <p>Total Posts</p>
+        <strong id="postCount">—</strong>
+      </div>
+    </section>
 
-<section class="page" id="notices">
- <div class="section-heading"><div><h2>School Notices</h2><p>Published school announcements</p></div><button class="btn light" onclick="loadNotices()">↻ Refresh</button></div>
- <div class="panel table-wrap"><table id="noticeTable"><thead><tr><th>Title</th><th>Content</th><th>Published</th></tr></thead><tbody><tr><td colspan="3" class="empty">Loading...</td></tr></tbody></table></div>
-</section>
+    <section class="admin-panel">
+      <h3>Management Center</h3>
 
-<section class="page" id="attendance">
- <div class="section-heading"><div><h2>Attendance Management</h2><p>Attendance modules</p></div></div>
- <div class="module-cards">
-  <div class="module-card"><span>🎓</span><h3>Student Attendance</h3><p>Student attendance records are stored in the school database.</p></div>
-  <div class="module-card"><span>👨‍🏫</span><h3>Teacher Attendance</h3><p>Teacher attendance records are stored in the school database.</p></div>
-  <div class="module-card"><span>📝</span><h3>Leave Applications</h3><p>Leave application management module.</p></div>
- </div>
-</section>
+      <div class="admin-actions">
+        <a href="index.html">View School Website</a>
+        <a href="index.html#notices">View Notices</a>
+        <a href="index.html#community">View Community</a>
+      </div>
+    </section>
 
-<section class="page" id="academics">
- <div class="section-heading"><div><h2>Academic Management</h2><p>Academic modules</p></div></div>
- <div class="module-cards">
-  <div class="module-card"><span>📖</span><h3>Subjects</h3><p>School subject records.</p></div>
-  <div class="module-card"><span>📝</span><h3>Exams & Results</h3><p>Examination and result management.</p></div>
-  <div class="module-card"><span>🗓️</span><h3>Timetable</h3><p>Class timetable management.</p></div>
- </div>
-</section>
+    <section class="admin-panel">
+      <h3>Account Information</h3>
+      <p id="accountName">Name: —</p>
+      <p id="accountEmail">Email: —</p>
+      <p id="accountRole">Role: —</p>
+    </section>
 
-<section class="page" id="settings">
- <div class="section-heading"><div><h2>Settings</h2><p>Admin account and connection information</p></div></div>
- <div class="panel">
-  <h3>Account Information</h3>
-  <p class="panel-sub" id="accountEmail">Loading account...</p>
-  <p class="panel-sub">Role: <strong id="accountRole">Admin</strong></p>
-  <p class="panel-sub">Database: Supabase</p>
-  <p class="panel-sub">School: Shree Suryodaya Secondary School</p>
-  <button class="btn" onclick="logout()">Sign Out</button>
- </div>
-</section>
+  </main>
 
-<div id="appMessage" class="message"></div>
-</div>
-</main>
-</div>
-</div>
+  <footer>
+    © <span id="year"></span> Shree Suryodaya Secondary School
+  </footer>
 
-<script>
-const SUPABASE_URL = "https://txnkspvsolnsduqgbpgl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_caE6d1pQSHfq3Ox0VmNALA_LeMxaCse";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
 
-let currentProfile = null;
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-function showMessage(id,text,type="error"){
- const el=document.getElementById(id);
- el.textContent=text;
- el.className="message "+type;
-}
-function hideMessage(id){
- const el=document.getElementById(id);
- el.textContent="";
- el.className="message";
-}
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function toggleSidebar(){
- document.getElementById("sidebar").classList.toggle("open");
- document.getElementById("overlay").classList.toggle("show");
-}
-function showPage(name,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(name);
- if(!page)return;
- page.classList.add("active");
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- else document.querySelectorAll(".nav-btn").forEach(b=>{if(b.getAttribute("onclick")?.includes("'"+name+"'"))b.classList.add("active")});
- const titles={dashboard:"Dashboard",students:"Students",teachers:"Teachers",classes:"Classes",notices:"Notices",attendance:"Attendance",academics:"Academics",settings:"Settings"};
- document.getElementById("pageTitle").textContent=titles[name]||"Dashboard";
- document.getElementById("sidebar").classList.remove("open");
- document.getElementById("overlay").classList.remove("show");
- if(name==="students")loadStudents();
- if(name==="teachers")loadTeachers();
- if(name==="classes")loadClasses();
- if(name==="notices")loadNotices();
-}
-async function getProfile(user){
- const {data,error}=await db.from("profiles").select("id,full_name,email,role").eq("id",user.id).maybeSingle();
- if(error)throw error;
- if(!data)throw new Error("Your profile was not found. Ask the school administrator to create your profile.");
- if(!["admin","super_admin"].includes(data.role))throw new Error("Access denied. Admin or Super Admin role is required.");
- return data;
-}
-async function activateApp(user,profile){
- currentProfile=profile;
- document.getElementById("loginScreen").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- document.getElementById("adminAvatar").textContent=(profile.full_name||user.email||"A").charAt(0).toUpperCase();
- document.getElementById("accountEmail").textContent=user.email||profile.email||"";
- document.getElementById("accountRole").textContent=profile.role;
- document.getElementById("connectionStatus").textContent="Authenticated";
- await loadDashboard();
-}
-async function checkSession(){
- const {data,error}=await db.auth.getSession();
- if(error)throw error;
- if(!data.session)return;
- try{
-  const profile=await getProfile(data.session.user);
-  await activateApp(data.session.user,profile);
- }catch(e){
-  await db.auth.signOut();
-  showMessage("loginMessage",e.message);
- }
-}
-document.getElementById("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- hideMessage("loginMessage");
- const button=document.getElementById("loginButton");
- button.disabled=true;button.textContent="Signing in...";
- try{
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  const profile=await getProfile(data.user);
-  await activateApp(data.user,profile);
- }catch(err){
-  showMessage("loginMessage",err.message||"Login failed.");
-  await db.auth.signOut();
- }finally{
-  button.disabled=false;button.textContent="Sign In to Dashboard";
- }
-});
-async function logout(){
- await db.auth.signOut();
- currentProfile=null;
- document.getElementById("app").classList.add("hidden");
- document.getElementById("loginScreen").classList.remove("hidden");
- document.getElementById("loginPassword").value="";
- document.getElementById("connectionStatus").textContent="Disconnected";
-}
-async function countRows(table){
- const {count,error}=await db.from(table).select("*",{count:"exact",head:true});
- if(error)throw error;
- return count??0;
-}
-async function loadDashboard(){
- const status=document.getElementById("connectionStatus");
- status.textContent="Refreshing...";
- const results=await Promise.allSettled([
-  countRows("school_students"),countRows("school_teachers"),
-  countRows("school_classes"),countRows("notices")
- ]);
- const ids=["totalStudents","totalTeachers","totalClasses","totalNotices"];
- results.forEach((r,i)=>{document.getElementById(ids[i]).textContent=r.status==="fulfilled"?r.value:"—"});
- const failed=results.some(r=>r.status==="rejected");
- status.textContent=failed?"Partial Data":"Connected";
- if(failed){
-  const errors=results.filter(r=>r.status==="rejected").map(r=>r.reason?.message||"Query failed").join(" | ");
-  showMessage("appMessage","Some dashboard counts could not load: "+errors);
- }else hideMessage("appMessage");
-}
-async function loadStudents(){
- const body=document.querySelector("#studentTable tbody");
- body.innerHTML='<tr><td colspan="5" class="empty">Loading students...</td></tr>';
- const {data,error}=await db.from("school_students").select("admission_number,full_name,phone,email").order("full_name");
- if(error){body.innerHTML='<tr><td colspan="5" class="empty">Unable to load students: '+safe(error.message)+'</td></tr>';return}
- if(!data?.length){body.innerHTML='<tr><td colspan="5" class="empty">No student records found.</td></tr>';return}
- body.innerHTML=data.map(s=>`<tr><td>${safe(s.admission_number)}</td><td>${safe(s.full_name)}</td><td>—</td><td>${safe(s.phone)}</td><td>${safe(s.email)}</td></tr>`).join("");
-}
-async function loadTeachers(){
- const body=document.querySelector("#teacherTable tbody");
- body.innerHTML='<tr><td colspan="5" class="empty">Loading teachers...</td></tr>';
- const {data,error}=await db.from("school_teachers").select("employee_number,full_name,email,phone,qualification").order("full_name");
- if(error){body.innerHTML='<tr><td colspan="5" class="empty">Unable to load teachers: '+safe(error.message)+'</td></tr>';return}
- if(!data?.length){body.innerHTML='<tr><td colspan="5" class="empty">No teacher records found.</td></tr>';return}
- body.innerHTML=data.map(t=>`<tr><td>${safe(t.employee_number)}</td><td>${safe(t.full_name)}</td><td>${safe(t.email)}</td><td>${safe(t.phone)}</td><td>${safe(t.qualification)}</td></tr>`).join("");
-}
-async function loadClasses(){
- const body=document.querySelector("#classTable tbody");
- body.innerHTML='<tr><td colspan="2" class="empty">Loading classes...</td></tr>';
- const {data,error}=await db.from("school_classes").select("class_name,description").order("class_name");
- if(error){body.innerHTML='<tr><td colspan="2" class="empty">Unable to load classes: '+safe(error.message)+'</td></tr>';return}
- if(!data?.length){body.innerHTML='<tr><td colspan="2" class="empty">No classes found.</td></tr>';return}
- body.innerHTML=data.map(c=>`<tr><td>${safe(c.class_name)}</td><td>${safe(c.description)}</td></tr>`).join("");
-}
-async function loadNotices(){
- const body=document.querySelector("#noticeTable tbody");
- body.innerHTML='<tr><td colspan="3" class="empty">Loading notices...</td></tr>';
- const {data,error}=await db.from("notices").select("title,content,created_at").order("created_at",{ascending:false});
- if(error){body.innerHTML='<tr><td colspan="3" class="empty">Unable to load notices: '+safe(error.message)+'</td></tr>';return}
- if(!data?.length){body.innerHTML='<tr><td colspan="3" class="empty">No notices found.</td></tr>';return}
- body.innerHTML=data.map(n=>`<tr><td>${safe(n.title)}</td><td>${safe(n.content)}</td><td>${n.created_at?new Date(n.created_at).toLocaleDateString():"—"}</td></tr>`).join("");
-}
-function filterTable(inputId,tableId){
- const q=document.getElementById(inputId).value.toLowerCase();
- document.querySelectorAll("#"+tableId+" tbody tr").forEach(row=>{
-  row.style.display=row.textContent.toLowerCase().includes(q)?"":"none";
- });
-}
-db.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT"){
-  currentProfile=null;
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
- }
-});
-checkSession().catch(e=>showMessage("loginMessage",e.message));
-</script>
+    const message = document.getElementById("message");
+
+    function showMessage(text, isError = false) {
+      message.textContent = text;
+      message.classList.toggle("error", isError);
+    }
+
+    async function loadAdminDashboard() {
+      try {
+        const user = await getCurrentUser();
+
+        if (!user) {
+          window.location.replace("/");
+          return;
+        }
+
+        const { data: profile, error: profileError } =
+          await supabaseClient
+            .from("profiles")
+            .select("full_name, email, role")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError) throw profileError;
+
+        const allowedRoles = ["admin", "super_admin"];
+
+        if (!allowedRoles.includes(profile.role)) {
+          showMessage(
+            "Access denied. Administrator permission is required.",
+            true
+          );
+          return;
+        }
+
+        document.getElementById("userInfo").textContent =
+          "Signed in as " + (profile.full_name || user.email);
+
+        document.getElementById("accountName").textContent =
+          "Name: " + (profile.full_name || "Not provided");
+
+        document.getElementById("accountEmail").textContent =
+          "Email: " + (profile.email || user.email);
+
+        document.getElementById("accountRole").textContent =
+          "Role: " + profile.role;
+
+        showMessage("Administrator access verified successfully.");
+
+        const tables = [
+          ["profiles", "profileCount"],
+          ["notices", "noticeCount"],
+          ["posts", "postCount"]
+        ];
+
+        for (const [table, elementId] of tables) {
+          const { count, error } = await supabaseClient
+            .from(table)
+            .select("*", { count: "exact", head: true });
+
+          if (!error) {
+            document.getElementById(elementId).textContent =
+              count ?? 0;
+          } else {
+            document.getElementById(elementId).textContent = "—";
+          }
+        }
+
+      } catch (error) {
+        console.error("Dashboard error:", error);
+        showMessage(
+          error.message || "Unable to load dashboard.",
+          true
+        );
+      }
+    }
+
+    document.getElementById("logoutBtn").addEventListener(
+      "click",
+      async () => {
+        try {
+          await signOutUser();
+        } catch (error) {
+          showMessage(error.message || "Logout failed.", true);
+        }
+      }
+    );
+
+    loadAdminDashboard();
+  </script>
+
 </body>
-</html>
+         </html>
+         
