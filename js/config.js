@@ -12,12 +12,12 @@ const SCHOOL_NAME = "Shree Suryodaya Secondary School";
 
 const SCHOOL_ADDRESS = "Masina, Rural Municipality-4, Rolpa, Nepal";
 
-/* Initialize Supabase */
+/* Initialize Supabase globally */
 
 if (!window.supabase) {
   console.error("Supabase library could not be loaded.");
 } else {
-  const supabaseClient = window.supabase.createClient(
+  window.supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
   );
