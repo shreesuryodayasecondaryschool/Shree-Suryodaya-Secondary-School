@@ -9,7 +9,7 @@
    EMAIL SIGN UP
 -------------------------------- */
 
-async function signUpWithEmail(email, password, fullName) {
+async function signUpWithEmail(fullName, email, password) {
   const { data, error } = await supabaseClient.auth.signUp({
     email: email,
     password: password,
